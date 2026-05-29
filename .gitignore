@@ -1,0 +1,11 @@
+﻿raw_data/
+data_split/
+final_cnn_model/
+final_grocery_model/
+cnn-grocery-results/
+vit-grocery-results/
+*.pth
+*.pt
+*.h5
+*.ckpt
+__pycache__/
