@@ -4,6 +4,8 @@ Fine-tunes a Vision Transformer and a CNN on the same grocery image dataset, wit
 
 ## Result
 
+**These scores are not reliable.** The dataset (6,309 images, 11 classes) has consecutive images that are almost identical in the sample checked, so a random 80/20 split puts near-copies in both training and validation. A fair comparison needs a test set kept apart from the training frames.
+
 ![Grocery classification accuracy: ViT vs CNN](vit_vs_cnn_accuracy.png)
 
 | Model | Pretrained checkpoint | Validation accuracy |
@@ -56,4 +58,4 @@ python predict.py
 
 ## What I took from it
 
-On this dataset the Vision Transformer fine-tuned to a higher validation accuracy than the CNN under the same budget. Next steps would be a larger and harder validation set, since 100% suggests the task is close to saturated, plus attention maps to see what each model looks at.
+The Vision Transformer scored higher than the CNN on this split, but because of the leakage noted above this does not show that either model generalises better. Next steps are a leak-free test set, then attention maps to see what each model looks at.
